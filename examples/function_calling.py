@@ -44,7 +44,7 @@ def test(fncall_prompt_type: str = 'qwen'):
         # },
 
         # Use the OpenAI-compatible model service provided by DashScope:
-        'model': 'qwen-plus-latest',
+        'model': 'qwen3-next-80b-a3b-instruct',
         'model_server': 'https://dashscope.aliyuncs.com/compatible-mode/v1',
         'api_key': os.getenv('DASHSCOPE_API_KEY'),
 
@@ -105,7 +105,10 @@ def test(fncall_prompt_type: str = 'qwen'):
     last_response.pop("extra", None)
     print(last_response)
     print()
-    messages.append(last_response)  # extend conversation with assistant's reply
+
+    # No need to append function_call to messages since function responses would
+    # be appended later.
+    # messages.append(last_response)  # extend conversation with assistant's reply
 
     # Step 2: check if the model wanted to call a function
     if last_response.get('function_call', None):
