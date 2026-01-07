@@ -36,17 +36,17 @@ def get_current_weather(location, unit='fahrenheit'):
 def test(fncall_prompt_type: str = 'qwen'):
     llm = get_chat_model({
         # Use the model service provided by DashScope:
-        'model': 'qwen-plus-latest',
-        'model_server': 'dashscope',
-        'api_key': os.getenv('DASHSCOPE_API_KEY'),
-        'generate_cfg': {
-            'fncall_prompt_type': fncall_prompt_type
-        },
+        # 'model': 'qwen-plus-latest',
+        # 'model_server': 'dashscope',
+        # 'api_key': os.getenv('DASHSCOPE_API_KEY'),
+        # 'generate_cfg': {
+        #     'fncall_prompt_type': fncall_prompt_type
+        # },
 
         # Use the OpenAI-compatible model service provided by DashScope:
-        # 'model': 'qwen2.5-72b-instruct',
-        # 'model_server': 'https://dashscope.aliyuncs.com/compatible-mode/v1',
-        # 'api_key': os.getenv('DASHSCOPE_API_KEY'),
+        'model': 'qwen-plus-latest',
+        'model_server': 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+        'api_key': os.getenv('DASHSCOPE_API_KEY'),
 
         # Use the model service provided by Together.AI:
         # 'model': 'Qwen/qwen2.5-7b-instruct',
@@ -81,25 +81,25 @@ def test(fncall_prompt_type: str = 'qwen'):
     }]
 
     print('# Assistant Response 1:')
-    responses = []
-    for responses in llm.chat(
-            messages=messages,
-            functions=functions,
-            stream=True,
-            # Note: extra_generate_cfg is optional
-            # extra_generate_cfg=dict(
-            #     # Note: if function_choice='auto', let the model decide whether to call a function or not
-            #     # function_choice='auto',  # 'auto' is the default if function_choice is not set
-            #     # Note: set function_choice='get_current_weather' to force the model to call this function
-            #     function_choice='get_current_weather',
-            # ),
-    ):
-        pass
+    # responses = []
+    # for responses in llm.chat(
+    #         messages=messages,
+    #         functions=functions,
+    #         stream=False,
+    #         # Note: extra_generate_cfg is optional
+    #         # extra_generate_cfg=dict(
+    #         #     # Note: if function_choice='auto', let the model decide whether to call a function or not
+    #         #     # function_choice='auto',  # 'auto' is the default if function_choice is not set
+    #         #     # Note: set function_choice='get_current_weather' to force the model to call this function
+    #         #     function_choice='get_current_weather',
+    #         # ),
+    # ):
+    #     pass
 
     # If you do not need streaming output, you can either use the following trick:
     #   *_, responses = llm.chat(messages=messages, functions=functions, stream=True)
     # or use stream=False:
-    #   responses = llm.chat(messages=messages, functions=functions, stream=False)
+    responses = llm.chat(messages=messages, functions=functions, stream=False)
 
     last_response = responses[-1]
     last_response.pop("extra", None)
